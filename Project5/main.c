@@ -58,13 +58,7 @@ Product inputname() {
     return p;
 }
 
-void spaces_to_underscores(char* str) {
-    for (int i = 0; str[i] != '\0'; i++) {
-        if (str[i] == ' ') {
-            str[i] = '_';
-        }
-    }
-}
+
 int writefile(char* fname, Product* p, int size) {
     FILE* out;
     if ((out = fopen(fname, "w")) == NULL) {
@@ -73,11 +67,18 @@ int writefile(char* fname, Product* p, int size) {
     }
 
     for (int i = 0; i < size; i++) {
-        spaces_to_underscores(p[i].name);
         fprintf(out, "Товар:%d Имя:%s Дата:%d:%d:%d Срок:%d Цена:%.2lf Серия:%d\n",
             p[i].index, p[i].name, p[i].day, p[i].month, p[i].year,
             p[i].srok, p[i].price, p[i].num);
     }
     fclose(out);
     return 1;
+}
+
+void snow(Product* p) {
+    for (int i = 0; i < 3; i++) {
+        fprintf(out, "Товар:%d Имя:%s Дата:%d:%d:%d Срок:%d Цена:%.2lf Серия:%d\n",
+            p[i].index, p[i].name, p[i].day, p[i].month, p[i].year,
+            p[i].srok, p[i].price, p[i].num);
+    }
 }
